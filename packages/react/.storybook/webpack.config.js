@@ -1,6 +1,17 @@
 const path = require('path');
 
 module.exports = ({ config }) => {
+  
+  config.resolve = {
+    alias: {
+      utils: path.resolve(__dirname, '../../utils'),
+      core: path.resolve(__dirname, '../../core'),
+      global: path.resolve(__dirname, '../../global'),
+    },
+    extensions: ['.ts', '.tsx', ...config.resolve.extensions],
+    modules: [path.resolve(__dirname, '..'), ...config.resolve.modules],
+  };
+  
   config.module = {
     rules: [
       {
@@ -12,7 +23,7 @@ module.exports = ({ config }) => {
             presets: [
               '@babel/preset-env',
               '@babel/preset-react',
-              '@babel/preset-typescript' // Agrega este preset para soportar TypeScript
+              '@babel/preset-typescript'
             ],
           },
         },
@@ -23,9 +34,6 @@ module.exports = ({ config }) => {
       },
     ],
   };
-  
-  config.resolve.modules.push(path.resolve(__dirname, '..'));
-  config.resolve.extensions.push('.ts', '.tsx'); // Asegúrate de que webpack pueda resolver estos tipos de archivos
   
   return config;
 };
